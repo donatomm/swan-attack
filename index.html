@@ -25,43 +25,42 @@
 <!-- LINKEDIN FEATURED PREVIEW FIX — END -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* ===== Steve — Cyan & Orange : design tokens (RGB channels). Dark-default; #50D0FF primary. ===== */
-  /* Spec: cyan headings · orange eyebrows + live-tag instances · white bold. */
+  /* Muted blue and signal orange. Dark mode remains the default. */
   :root{
-    --primary:14 116 144;       /* #0E7490 cyan-700 (light-mode value) */
+    --primary:71 91 143;        /* #475B8F muted blue */
     --primary-foreground:250 250 250;
     --accent:255 103 42;        /* #ff672a */
     --accent-foreground:26 14 8;/* near-black on orange */
-    --secondary:238 246 249;    /* cyan-tinted off-white */
+    --secondary:240 242 247;    /* blue-tinted off-white */
     --background:243 244 246;   /* toned-down off-white (was fleshy pure white) */
     --foreground:10 10 10;
     --card:255 255 255;         /* white cards pop against the off-white page */
     --muted:237 238 241;
     --muted-foreground:99 99 99;
     --border:210 213 220;       /* darker so card borders are actually visible */
-    --ring:14 116 144;
+    --ring:71 91 143;
     --radius:0.625rem;
   }
   html.dark{
-    --primary:80 208 255;       /* #50D0FF (primary — the face of Steve) */
+    --primary:130 174 208;      /* #82AED0 muted sky blue */
     --primary-foreground:6 30 40;
     --accent:255 103 42;
     --accent-foreground:26 14 8;
-    --secondary:13 30 38;       /* cyan-tinted dark */
+    --secondary:22 25 34;       /* blue-tinted dark */
     --background:10 10 10;
     --foreground:250 250 250;
     --card:21 21 21;
     --muted:31 31 31;
     --muted-foreground:161 161 161;
     --border:42 42 42;
-    --ring:80 208 255;
+    --ring:130 174 208;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    font-family:'Inter',system-ui,sans-serif;
+    font-family:'IBM Plex Sans',system-ui,sans-serif;
     background:rgb(var(--background));
     color:rgb(var(--foreground));
     line-height:1.7;
@@ -71,11 +70,10 @@
   }
   .wrap{max-width:760px;margin:0 auto;padding:0 24px}
 
-  /* progress + theme toggle */
-  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:rgb(var(--accent));z-index:200;transition:width .1s}
+  /* theme toggle */
   .toggle{
     position:fixed;top:18px;right:18px;z-index:210;
-    font-family:'Inter',sans-serif;font-size:13px;font-weight:600;
+    font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;
     background:rgb(var(--secondary));color:rgb(var(--foreground));
     border:1px solid rgb(var(--border));border-radius:100px;
     padding:8px 16px;cursor:pointer;transition:.2s;
@@ -83,21 +81,20 @@
   .toggle:hover{border-color:rgb(var(--ring))}
 
   /* hero */
-  header.hero{padding:120px 0 56px;text-align:left}
-  /* eyebrow = tag-style chip: orange border + orange text + subtle orange wash */
+  header.hero{padding:72px 0 56px;text-align:left}
+  /* Above-the-fold series label. */
   .eyebrow{
-    display:inline-flex;align-items:center;gap:10px;white-space:nowrap;
-    background:rgb(var(--accent)/.12);border:1px solid rgb(var(--accent));
-    border-radius:10px;padding:7px 14px;
-    font-family:'Inter',sans-serif;font-weight:600;font-size:13px;line-height:1;
-    letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--accent));
-    margin-bottom:22px;
+    display:inline-flex;align-items:center;white-space:nowrap;
+    background:transparent;border:1px solid rgb(var(--accent));
+    border-radius:4px;padding:8px 12px;
+    font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:12px;line-height:1;
+    letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--accent));
+    margin-bottom:18px;
   }
-  .eyebrow::before{content:"";width:9px;height:9px;flex:0 0 auto;border-radius:2px;background:rgb(var(--accent))}
   /* byline under the eyebrow — thin weight */
   .byline{
     display:flex;align-items:center;flex-wrap:wrap;gap:10px;
-    font-weight:300;font-size:15px;color:rgb(var(--foreground));margin-bottom:26px;   /* byline text = WHITE */
+    font-weight:300;font-size:15px;color:rgb(var(--foreground));margin-bottom:20px;
   }
   .byline a{display:inline-flex;align-items:center;color:#0A66C2;transition:opacity .2s}  /* LinkedIn icon = LI blue */
   .byline a:hover{opacity:.7}
@@ -105,19 +102,20 @@
   .byline .ver{position:relative;padding-left:11px}
   .byline .ver::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:1px;height:13px;background:rgb(var(--border))}
   h1{
-    font-family:'Playfair Display',serif;font-weight:800;line-height:1.05;
-    font-size:clamp(48px,9vw,82px);letter-spacing:-.01em;margin-bottom:18px;
+    font-family:'IBM Plex Sans',sans-serif;font-weight:700;line-height:1.05;
+    font-size:clamp(46px,8vw,70px);letter-spacing:-.025em;margin-bottom:18px;
     color:rgb(var(--foreground));                                           /* title = WHITE bold */
   }
-  .subtitle{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:22px;color:rgb(var(--primary));margin-bottom:32px} /* TL;DR = italic CYAN */
+  .subtitle{display:none}
 
   /* opening question box (the "should I trust" callout) */
   .qbox{
-    background:rgb(var(--secondary));border:1px solid rgb(var(--border));
-    border-radius:var(--radius);padding:26px 28px;margin:8px 0 32px;
+    background:rgb(var(--secondary));border:0;border-left:4px solid rgb(var(--primary));
+    border-radius:0;padding:22px 26px;margin:0 0 34px;
   }
-  .qbox p{font-size:20px;font-weight:500;color:rgb(var(--foreground))}
-  .qbox p + p{margin-top:16px}
+  .qbox p{font-size:19px;font-weight:400;line-height:1.62;color:rgb(238 239 242)}
+  html:not(.dark) .qbox p{color:rgb(36 39 45)}
+  .qbox p + p{margin-top:12px}
 
   /* Q&A callouts */
   .qa{
@@ -125,38 +123,40 @@
     border-left:4px solid rgb(var(--primary));
     border-radius:0 var(--radius) var(--radius) 0;padding:20px 26px;margin:18px 0;
   }
-  .qa h4{font-family:'Playfair Display',serif;font-weight:700;font-size:22px;color:rgb(var(--primary));margin-bottom:10px}
+  .qa h4{font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:22px;color:rgb(var(--primary));margin-bottom:10px}
   .qa.accent{border-left-color:rgb(var(--accent))}
   .qa.accent h4{color:rgb(var(--accent))}
   .qa p{font-size:18px;color:rgb(var(--foreground))}
-  .qa .src{display:block;margin-top:14px;font-size:14px;color:rgb(var(--muted-foreground))}
-  .qa .src a{color:rgb(var(--primary));text-decoration:none;font-weight:600}
+  .qa .src{display:block;margin-top:18px;padding:10px 12px;font-size:14px;
+    color:rgb(var(--foreground));background:rgb(var(--primary)/.12);
+    border-left:2px solid rgb(var(--primary))}
+  .qa .src a{color:rgb(var(--primary));text-decoration:underline;text-underline-offset:3px;font-weight:700}
   .qa .src a:hover{text-decoration:underline}
 
   /* white brand title under the question box */
   .brandtitle{
-    font-family:'Playfair Display',serif;font-weight:800;letter-spacing:-.01em;
+    font-family:'IBM Plex Sans',sans-serif;font-weight:700;letter-spacing:-.02em;
     font-size:clamp(36px,6vw,58px);line-height:1.08;color:rgb(var(--foreground));
     margin:40px 0 36px;
   }
-  .brandtitle span{display:block;font-family:'Inter',sans-serif;font-weight:600;
+  .brandtitle span{display:block;font-family:'IBM Plex Sans',sans-serif;font-weight:600;
     font-size:.42em;letter-spacing:.04em;color:rgb(var(--foreground));margin-top:10px}
   .brandtitle span.note{font-weight:400;font-size:.28em;letter-spacing:.02em;
     color:rgb(var(--muted-foreground));margin-top:6px;font-style:italic}
   .lede{font-size:20px;color:rgb(var(--foreground))}
   .lede + .lede{margin-top:20px}
-  .lede.muted{color:rgb(var(--muted-foreground));font-size:18px}
+  .lede.muted{color:rgb(var(--muted-foreground));font-size:18px;padding-inline:30px}
 
   /* section structure */
   section{padding:44px 0;border-top:1px solid rgb(var(--border))}
   h2{
-    font-family:'Playfair Display',serif;font-weight:700;line-height:1.15;
+    font-family:'IBM Plex Sans',sans-serif;font-weight:600;line-height:1.15;
     font-size:clamp(28px,4vw,38px);letter-spacing:-.01em;margin-bottom:8px;
     color:rgb(var(--primary));                                             /* heading = CYAN */
   }
   h2 .kicker{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;
-    text-transform:uppercase;color:rgb(var(--accent));font-family:'Inter',sans-serif;margin-bottom:10px} /* kicker/eyebrow = ORANGE */
-  h3{font-family:'Playfair Display',serif;font-weight:600;font-size:24px;margin:32px 0 10px;color:rgb(var(--primary))} /* sub-heading = CYAN */
+    text-transform:uppercase;color:rgb(var(--accent));font-family:'IBM Plex Sans',sans-serif;margin-bottom:10px}
+  h3{font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:24px;margin:32px 0 10px;color:rgb(var(--primary))}
   p{margin-bottom:18px}
   p:last-child{margin-bottom:0}
   strong{font-weight:700;color:rgb(var(--foreground))}                      /* inline bold = WHITE bold */
@@ -164,7 +164,7 @@
 
   /* pull line (the italic emphasis lines) */
   .pull{
-    font-family:'Playfair Display',serif;font-style:italic;font-size:22px;line-height:1.4;
+    font-family:'IBM Plex Sans',sans-serif;font-style:italic;font-size:22px;line-height:1.4;
     color:rgb(var(--foreground));border-left:3px solid rgb(var(--primary));
     padding:4px 0 4px 20px;margin:24px 0;
   }
@@ -207,8 +207,8 @@
 
   /* verdict / code callout */
   .callout{
-    background:rgb(var(--secondary));border:1px solid rgb(var(--border));
-    border-radius:var(--radius);padding:22px 24px;margin-top:8px;
+    background:rgb(var(--secondary));border:0;border-left:4px solid rgb(var(--primary));
+    border-radius:0;padding:22px 24px;margin-top:8px;
   }
   .callout ul{list-style:none;display:flex;flex-direction:column;gap:12px}
   .callout b{color:rgb(var(--foreground))}
@@ -242,9 +242,9 @@
   .ctasection{text-align:center;padding:60px 0;border-top:1px solid rgb(var(--border))}
   .cta-lede{font-size:20px;color:rgb(var(--foreground));margin-bottom:24px}
   .btn{display:inline-block;background:rgb(var(--accent));color:rgb(var(--accent-foreground));
-    font-family:'Inter',sans-serif;font-weight:700;font-size:17px;letter-spacing:.01em;
+    font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:17px;letter-spacing:.01em;
     padding:14px 34px;border-radius:var(--radius);text-decoration:none;transition:.2s}
-  .btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .btn:hover{filter:brightness(1.06)}
   .cta-cap{font-size:14px;color:rgb(var(--muted-foreground));margin-top:16px}
 
   /* Real audits callout */
@@ -255,7 +255,7 @@
     border-radius:var(--radius);
   }
   .ra-headline{
-    font-family:'Inter',sans-serif;font-weight:700;font-size:13px;
+    font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:13px;
     letter-spacing:.13em;text-transform:uppercase;
     color:rgb(var(--accent));margin-bottom:24px;
   }
@@ -268,34 +268,33 @@
   .ra-source-title a{color:rgb(var(--primary));text-decoration:none;font-weight:600;}
   .ra-source-title a:hover{text-decoration:underline;}
   .ra-source-title .ra-id{
-    font-family:'Inter',monospace;font-weight:400;
+    font-family:'IBM Plex Sans',monospace;font-weight:400;
     font-size:13px;color:rgb(var(--muted-foreground));margin-left:8px;
   }
   .btn-audit{
     display:inline-flex;align-items:center;gap:8px;
     background:transparent;color:rgb(var(--accent));
     border:1.5px solid rgb(var(--accent));
-    font-family:'Inter',sans-serif;font-weight:700;font-size:14px;
+    font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:14px;
     letter-spacing:.03em;padding:9px 20px;border-radius:var(--radius);
     text-decoration:none;transition:.2s;
   }
-  .btn-audit:hover{background:rgba(var(--accent),.08);transform:translateY(-1px);}
+  .btn-audit:hover{background:rgba(var(--accent),.08);}
 
   /* Top CTA anchor link */
   .cta-real-audits{
     display:inline-flex;align-items:center;gap:8px;
-    font-family:'Inter',sans-serif;font-weight:700;font-size:13px;
-    letter-spacing:.1em;text-transform:uppercase;
-    color:rgb(var(--accent));text-decoration:none;
-    border-bottom:1.5px solid rgba(var(--accent),.4);
-    padding-bottom:2px;margin-bottom:28px;
-    transition:border-color .2s;
+    font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:13px;
+    letter-spacing:.07em;text-transform:uppercase;
+    color:rgb(248 248 245);text-decoration:none;
+    background:rgb(var(--accent));border:1px solid rgb(var(--accent));
+    border-radius:5px;padding:12px 18px;margin:8px 0 24px;
+    transition:filter .2s;
   }
-  .cta-real-audits:hover{border-color:rgb(var(--accent));}
+  .cta-real-audits:hover{filter:brightness(1.08);}
 </style>
 </head>
 <body>
-<div class="progress" id="progress"></div>
 <button class="toggle" id="toggle">Dark</button>
 
 <div class="wrap">
@@ -313,8 +312,8 @@
     <p class="subtitle">TL;DR: Always be Skeptical: NEVER trust anything by default.</p>
 
     <div class="qbox">
-      <p>How do you tell what's actually true from what's just confidently claimed, preached, or plain made up?</p>
-      <p>Should I trust my research conclusions, my findings, Gino's report, Laly's article, or the hot take by the latest Lenny's guest?</p>
+      <p>How do you tell what's true from what's confidently claimed, preached, or plain made up?</p>
+      <p>Should I trust my research results, the sources, Gino's report, the two new papers, Laly's article, or the hot take by the latest Lenny's guest?</p>
     </div>
 
     <h1 class="brandtitle">THE SWAN ATTACK<span>A Ruthless Adversarial Auditor</span><span class="note">— Only use if you want the truth</span></h1>
@@ -333,11 +332,12 @@
     <p class="lede muted">The job is to separate two things that usually arrive looking identical: a claim backed by real, disclosed evidence, and a baseless assertion or a plain guess wearing the same confident tone. Once you can tell them apart, you know what to trust and what to set aside.</p>
 
     <div class="qa">
-      <a class="cta-real-audits" href="#real-audits">See real audit results for real scientific papers &darr;</a>
       <h4>Hidden, often undetectable false truths</h4>
       <p>Your research conclusions are well grounded. Sources are scored, and most of the ones used are A++, with plenty of citations. You are scanning the corpus (never skip the human in the loop, ever), and one finding looks very interesting and slightly off. So you go for the exact sources behind it. Very strong ones. You don't concede, and you read the whole papers end to end. The statement does not fit: it uses the two sources' findings, but tilts them to support a baseless take, a fabricated one. That is very hard to detect. Swan Attack catches it, piece of cake.</p>
     </div>
     <p class="aside">Swan Attack usually catches this one. I have no counterexamples.</p>
+
+    <a class="cta-real-audits" href="#real-audits">See real audit results for real scientific papers &darr;</a>
 
     <div class="qa accent">
       <h4>A planted citation that is real and clickable</h4>
@@ -382,8 +382,8 @@
   <section>
     <h2><span class="kicker">Feasibility Thesis</span>Goal Lock: the audit turns on your own input first</h2>
     <p>Before any audit is run, you must define a specific <strong>goal</strong>.</p>
-    <p>Everything below this is about checking other people's material. But the very first thing the audit checks is your own input: the project and the goal you hand it. Before any work starts, it treats your goal the same way it treats any claim. It does not try to confirm your goal is good. <em>It goes looking for the reason it must fail.</em> This is the falsification idea from the opening, pointed back at you. Swan Attack calls it the Feasibility Thesis.</p>
-    <p>Example: you say "launch the product in 24 hours." The audit goes hunting for the one hard fact that kills it, and finds that the App Store review alone takes 48 hours. That single fact proves the 24-hour goal impossible, and the goal gets revised before a minute is spent building toward something that could never happen.</p>
+    <p>Everything below this is about checking other people's material. But the very first thing the audit checks is your own input: the project and the goal you hand it. Before any work starts, it treats your goal the same way it treats any claim. It does not try to confirm your goal is good. <strong>It goes looking for the reason it must fail.</strong> This is the falsification idea from the opening, pointed back at you. Swan Attack calls it the Feasibility Thesis.</p>
+    <p>Example: you set a goal to "launch the product in 24 hours." The audit tests its feasibility and identifies a binding constraint: App Store review alone takes 48 hours. The 24-hour goal is therefore impossible, so it is revised before work begins on a timeline that cannot be met.</p>
     <h3>Why a well-described goal matters</h3>
     <p>The goal is the one fixed point. Everything else is measured against it: whether a path is on track, whether the work has drifted, how close you are to done. A vague goal gives the audit nothing to measure against, so every later check loses its ruler. "Make it better" cannot be tested, cannot be drifted from, cannot be finished. "Cut the signup form from nine fields to three without lowering completion" can be checked at every step. The more precisely you state the goal, the more the audit can actually catch. A loose goal is the most common reason the whole thing runs soft. It's a failure mode. Ambiguous goal, nothing starts. If the goal is too unclear to work with, the audit stops and asks for it.</p>
     <h3>Goal-locked agents, spawned on the fly</h3>
@@ -547,8 +547,6 @@
 </div>
 
 <script>
-  // progress bar
-  addEventListener('scroll',()=>{const t=document.body.scrollHeight-innerHeight;document.getElementById('progress').style.width=(scrollY/t*100)+'%'});
   // theme toggle (branded dark)
   const tg=document.getElementById('toggle');
   const apply=d=>{document.documentElement.classList.toggle('dark',d);tg.textContent=d?'Light':'Dark';try{localStorage.setItem('swan-theme',d?'dark':'light')}catch(e){}};
