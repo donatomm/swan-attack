@@ -42,7 +42,7 @@ for (const fragment of required) {
 const body = html.slice(html.indexOf('<body>'));
 assert.equal(
   createHash('sha256').update(body).digest('hex'),
-  '45b6c604650a96676ad20da392936ab076a1fcbf641648e24c0bed06c2fb3f7b',
+  'abff68f751d0183c662b24689de87e8382ebb92a3ed8b56a7228ae1c6cb97ed4',
   'article body changed',
 );
 
