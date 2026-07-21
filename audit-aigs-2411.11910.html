@@ -128,16 +128,10 @@
     border-radius: 2px;
     margin: 0 0 20px;
   }
-  .verdict.fail {
-    background: var(--refuted-wash);
-    color: var(--refuted);
-    border: 1px solid var(--refuted);
-  }
-  .verdict.weak {
-    background: var(--reasoning-wash);
-    color: var(--reasoning);
-    border: 1px solid var(--reasoning);
-  }
+  .verdict.fail { background: var(--refuted-wash); color: var(--refuted); border: 1px solid var(--refuted); }
+  .verdict.weak { background: var(--reasoning-wash); color: var(--reasoning); border: 1px solid var(--reasoning); }
+  .verdict.pass { background: var(--standing-wash); color: var(--standing); border: 1px solid var(--standing); }
+  .verdict.neutral { background: rgba(80,208,255,0.06); color: var(--cyan); border: 1px solid rgba(80,208,255,0.40); }
   .verdict::before {
     content: "";
     width: 7px; height: 7px;
@@ -155,14 +149,24 @@
     margin: 20px 0 14px;
   }
 
-  .claim-block p {
-    margin: 0 0 16px;
-  }
+  .claim-block p { margin: 0 0 16px; }
+  .claim-block em { font-style: italic; color: var(--ink-soft); }
 
-  .claim-block em {
-    font-style: italic;
+  .data-line {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    line-height: 1.9;
     color: var(--ink-soft);
+    background: var(--paper);
+    border: 1px solid var(--hair);
+    border-radius: 2px;
+    padding: 14px 16px;
+    margin: 0 0 16px;
+    overflow-x: auto;
+    white-space: pre;
   }
+  .data-line b { color: var(--refuted); font-weight: 600; }
+  .data-line .ok { color: var(--standing); font-weight: 600; }
 
   .summary {
     margin: 48px 0 0;
@@ -171,7 +175,7 @@
     border: 1px solid var(--hair);
     border-radius: 2px;
   }
-  .summary .lbl {
+  .summary .lbl, .corrections .lbl {
     font-family: "IBM Plex Mono", monospace;
     font-size: 11px;
     font-weight: 600;
@@ -180,12 +184,21 @@
     color: var(--ink-soft);
     margin: 0 0 14px;
   }
-  .summary p {
-    margin: 0 0 14px;
-    font-size: 17px;
-    line-height: 1.58;
-  }
+  .summary p { margin: 0 0 14px; font-size: 17px; line-height: 1.58; }
   .summary p:last-child { margin-bottom: 0; }
+
+  .corrections {
+    margin: 48px 0 0;
+    padding: 26px 28px;
+    background: var(--paper-raised);
+    border-left: 3px solid var(--accent);
+    border-radius: 2px;
+  }
+  .corrections .lbl { color: var(--accent); }
+  .corrections ol { margin: 0; padding-left: 20px; }
+  .corrections li { margin: 0 0 14px; font-size: 15.5px; line-height: 1.56; }
+  .corrections li:last-child { margin-bottom: 0; }
+  .corrections .tag { margin-right: 6px; }
 
   .audit-footer {
     margin-top: 60px;
@@ -196,18 +209,6 @@
     color: #FFD60A;
     line-height: 1.8;
   }
-  .af-badge {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    border: 1px solid rgba(255,214,10,0.45);
-    border-radius: 2px;
-    margin-right: 8px;
-    vertical-align: middle;
-  }
   .af-li {
     display: inline-flex;
     align-items: center;
@@ -217,11 +218,7 @@
     transition: opacity .2s;
   }
   .af-li:hover { opacity: 0.7; }
-  .af-copy {
-    margin-top: 10px;
-    font-size: 11px;
-    opacity: 0.55;
-  }
+  .af-copy { margin-top: 10px; font-size: 11px; opacity: 0.55; }
 
   .abstract-block {
     margin: 0 0 32px;
@@ -229,7 +226,7 @@
     background: var(--paper-raised);
     border-left: 3px solid var(--hair);
   }
-  .abstract-lbl {
+  .abstract-lbl, .cd-lbl {
     font-family: "IBM Plex Mono", monospace;
     font-size: 11px;
     font-weight: 600;
@@ -238,35 +235,16 @@
     color: var(--ink-soft);
     margin: 0 0 14px;
   }
-  .abstract-text {
-    margin: 0;
-    font-size: 15.5px;
-    line-height: 1.74;
-    color: var(--ink-soft);
-  }
+  .abstract-text { margin: 0; font-size: 15.5px; line-height: 1.74; color: var(--ink-soft); }
   .hl-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin: 14px 0 0;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11px;
-    color: var(--ink-soft);
-    letter-spacing: 0.06em;
+    display: flex; flex-wrap: wrap; gap: 16px; margin: 14px 0 0;
+    font-family: "IBM Plex Mono", monospace; font-size: 11px;
+    color: var(--ink-soft); letter-spacing: 0.06em;
   }
   .hl-legend span { display: flex; align-items: center; gap: 6px; }
-  .hl {
-    background: rgba(80,208,255,0.12);
-    color: var(--ink);
-    border-bottom: 1px solid rgba(80,208,255,0.40);
-    padding: 0 2px;
-  }
-  .hl-warn {
-    background: rgba(255,103,42,0.10);
-    color: var(--ink);
-    border-bottom: 1px solid rgba(255,103,42,0.40);
-    padding: 0 2px;
-  }
+  .hl { background: rgba(80,208,255,0.12); color: var(--ink); border-bottom: 1px solid rgba(80,208,255,0.40); padding: 0 2px; }
+  .hl-warn { background: rgba(255,103,42,0.10); color: var(--ink); border-bottom: 1px solid rgba(255,103,42,0.40); padding: 0 2px; }
+
   .claims-derived {
     margin: 0 0 48px;
     padding: 22px 24px;
@@ -274,68 +252,57 @@
     border: 1px solid var(--hair);
     border-radius: 2px;
   }
-  .cd-lbl {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin: 0 0 14px;
-  }
-  .claims-derived ol {
-    margin: 0;
-    padding-left: 20px;
-  }
-  .claims-derived li {
-    margin: 0 0 10px;
-    font-size: 15.5px;
-  }
+  .claims-derived ol { margin: 0; padding-left: 20px; }
+  .claims-derived li { margin: 0 0 10px; font-size: 15.5px; }
   .claims-derived li:last-child { margin-bottom: 0; }
+  .claims-derived .src-list { list-style: none; padding: 0; margin: 0; }
+  .claims-derived .src-list li { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-soft); }
+  .claims-derived .src-list b { color: var(--ink); font-weight: 600; }
 
-  .tldr {
-    margin: 0 0 48px;
-    padding: 22px 24px;
-    background: rgba(80,208,255,0.06);
-    border-left: 3px solid var(--cyan);
-  }
+  .tldr { margin: 0 0 48px; padding: 22px 24px; background: rgba(80,208,255,0.06); border-left: 3px solid var(--cyan); }
   .tldr .tl-lbl {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--cyan);
-    margin: 0 0 10px;
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); margin: 0 0 10px;
   }
-  .tldr p {
-    margin: 0;
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--ink);
-  }
+  .tldr p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink); }
   .tldr code {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.91em;
-    color: var(--ink-soft);
-    background: rgba(80,208,255,0.10);
-    padding: 1px 6px;
-    border-radius: 2px;
+    font-family: "IBM Plex Mono", monospace; font-size: 0.91em; color: var(--ink-soft);
+    background: rgba(80,208,255,0.10); padding: 1px 6px; border-radius: 2px;
   }
+
+  .section-lbl {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft);
+    margin: 56px 0 16px; padding-top: 24px; border-top: 1px solid var(--hair);
+  }
+
+  .vtable-wrap { overflow-x: auto; margin: 0 0 8px; }
+  table.vtable { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .vtable th, .vtable td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+  .vtable th {
+    font-family: "IBM Plex Mono", monospace; font-size: 10.5px; font-weight: 600;
+    letter-spacing: 0.10em; text-transform: uppercase; color: var(--ink-soft);
+  }
+  .vtable td.claim { color: var(--ink); font-size: 14px; }
+  .vtable td.basis { color: var(--ink-soft); font-size: 13.5px; }
+
+  .tag {
+    display: inline-block;
+    font-family: "IBM Plex Mono", monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 7px;
+    border-radius: 2px; white-space: nowrap;
+  }
+  .tag.fail { color: var(--refuted); border: 1px solid var(--refuted); background: var(--refuted-wash); }
+  .tag.pass { color: var(--standing); border: 1px solid var(--standing); background: var(--standing-wash); }
+  .tag.weak { color: var(--reasoning); border: 1px solid var(--reasoning); background: var(--reasoning-wash); }
+  .tag.neutral { color: var(--cyan); border: 1px solid rgba(80,208,255,0.40); background: rgba(80,208,255,0.06); }
 
   .audit-callout {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 12px 16px;
-    background: transparent;
-    border: 1px solid rgba(255,255,255,0.22);
-    border-radius: 2px;
-    color: #F5E98A;
-    line-height: 2;
+    display: inline-block; margin-top: 10px; padding: 12px 16px;
+    background: transparent; border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 2px; color: #F5E98A; line-height: 2;
   }
-  .audit-callout strong,
-  .audit-callout em,
-  .audit-callout a { color: inherit !important; }
+  .audit-callout strong, .audit-callout em, .audit-callout a { color: inherit !important; }
 
   a { color: var(--cyan); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -348,14 +315,15 @@
     <div class="eyebrow">Adversarial Audit &middot; Swan Attack</div>
     <h1>AIGS: Generating Science from AI-Powered Automated Falsification</h1>
     <div class="meta">
-      Source: <a href="https://arxiv.org/abs/2411.11910" target="_blank" rel="noopener">arXiv:2411.11910</a> &middot; Zijun Liu, Kaiming Liu, Yiqi Zhu, Xuanyu Lei, Zonghan Yang, Zhenhe Zhang, Peng Li, Yang Liu &middot; November 2024<br>
-      Source: abstract verbatim, emergentmind.com/papers/2411.11910
+      Source: <a href="https://arxiv.org/abs/2411.11910" target="_blank" rel="noopener">arXiv:2411.11910</a> &middot; Zijun Liu, Kaiming Liu, Yiqi Zhu, Xuanyu Lei, Zonghan Yang, Zhenhe Zhang, Peng Li, Yang Liu (Tsinghua) &middot; November 2024<br>
+      Source read: full paper, 36 pages, all six results tables read verbatim.
       <div class="audit-callout">
         <strong>AUDIT METHOD:</strong><br>
-        <strong>Swan Attack V21.0 adversarial audit</strong> &mdash; Directed to claim analysis &amp; falsification<br>
-        <strong>LLM:</strong> Claude Code (claude-sonnet-4-6 1M) on VSCode<br>
-        <strong>Human Supreme Commander and Chief Skeptical:</strong> <em>Donato Marco Mangialardo</em> <a class="af-li" href="https://linkedin.com/in/donatomm" target="_blank" rel="noopener" aria-label="LinkedIn @donatomm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a> <em>@donatomm</em><br>
-        <em>Date: July 1, 2026</em>
+        <strong>Swan Attack V22.0 adversarial audit</strong> &middot; two method-passes per claim (internal-consistency, then external-source / fact-check), reconciled to one verdict per claim.<br>
+        <strong>Claim scope:</strong> all truth-assertions captured verbatim, not a curated three.<br>
+        <strong>LLM:</strong> Claude (Opus 4.8) on VSCode.<br>
+        <strong>Human Supreme Commander and Chief Skeptic:</strong> <em>Donato Marco Mangialardo</em> <a class="af-li" href="https://linkedin.com/in/donatomm" target="_blank" rel="noopener" aria-label="LinkedIn @donatomm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a> <em>@donatomm</em><br>
+        <em>Date: July 21, 2026</em>
       </div>
     </div>
   </header>
@@ -366,63 +334,126 @@
     <p class="abstract-text">Rapid development of artificial intelligence has drastically accelerated the development of scientific discovery. Trained with large-scale observation data, deep neural networks extract the underlying patterns in an end-to-end manner and assist human researchers with highly-precised predictions in unseen scenarios. The recent rise of Large Language Models (LLMs) and the empowered autonomous agents enable scientists to gain help through interaction in different stages of their research, including but not limited to literature review, research ideation, idea implementation, and academic writing. However, AI researchers instantiated by foundation model empowered agents with full-process autonomy are still in their infancy. In this paper, we study AI-Generated Science (AIGS), where agents independently and autonomously complete the entire research process and discover scientific laws. By revisiting the definition of scientific research, <span class="hl">we argue that falsification is the essence of both human research process and the design of an AIGS system</span>. Through the lens of falsification, prior systems attempting towards AI-Generated Science either lack the part in their design, or rely heavily on existing verification engines that narrow the use in specialized domains. In this work, we propose Baby-AIGS as a baby-step demonstration of a full-process AIGS system, which is a multi-agent system with agents in roles representing key research process. By introducing <span class="hl-warn">FalsificationAgent, which identify and then verify possible scientific discoveries</span>, we empower the system with explicit falsification. <span class="hl">Experiments on three tasks preliminarily show that Baby-AIGS could produce meaningful scientific discoveries</span>, <span class="hl-warn">though not on par with experienced human researchers</span>. Finally, we discuss on the limitations of current Baby-AIGS, actionable insights, and related ethical issues in detail.</p>
     <div class="hl-legend">
       <span><span class="hl">cyan underline</span> &mdash; claim extracted for audit</span>
-      <span><span class="hl-warn">orange underline</span> &mdash; internal contradiction or self-refutation</span>
+      <span><span class="hl-warn">orange underline</span> &mdash; hedge or looseness the full text turns on</span>
     </div>
   </div>
 
-  <!-- Claims derived -->
+  <!-- Starting points -->
   <div class="claims-derived">
-    <div class="cd-lbl">Claims under audit &mdash; derived from abstract</div>
-    <ol>
-      <li>Falsification is the essence of scientific research, and Baby-AIGS implements it.</li>
-      <li>Baby-AIGS produces meaningful scientific discoveries.</li>
-      <li>Baby-AIGS outperforms initial baselines (implied; body admits it falls short of human researchers).</li>
-    </ol>
+    <div class="cd-lbl">Starting points &mdash; what the paper stands on</div>
+    <ul class="src-list">
+      <li><b>Popper (1935)</b> &middot; falsification philosophy (the whole thesis)</li>
+      <li><b>The AI Scientist</b> (Lu 2024) &middot; the baseline it claims to improve on</li>
+      <li><b>MLAgentBench / MLE-Bench / ScienceAgentBench / DiscoveryWorld</b> &middot; the executability + gap benchmarks</li>
+      <li><b>Si et al. 2024</b> &middot; idea-generation human study (novel but less feasible)</li>
+      <li><b>AlphaGeometry</b> (Trinh 2024) &middot; the "relies on a verification engine" foil</li>
+      <li><b>DSL</b> (Mernik 2005), <b>Self-Instruct / Alpaca-GPT4 / Deita / nanoGPT / MT-Bench</b> &middot; the three ML tasks and their references</li>
+      <li><b>Repeated-sampling inference scaling</b> (Snell 2024; Brown 2024, "Large language monkeys") &middot; the lineage the paper names for its multi-sampling</li>
+    </ul>
   </div>
 
   <!-- TL;DR -->
   <div class="tldr">
     <div class="tl-lbl">TL;DR</div>
-    <p><code>identify and then verify</code> is the sharpest find in this abstract &mdash; the paper&rsquo;s own word choice disproves its own thesis without any outside argument needed.</p>
+    <p>The full text carries one clean, self-inflicted contradiction the abstract hides: the claimed "consistent improvement during iterative refinement" is <em>reversed</em> by the paper's own <code>Table 7</code>. At one sample per turn the refinement loop scores <em>below</em> baseline every turn. The gain only appears at 32 parallel samples. The self-improving research loop is <code>best-of-32</code> search with reranking.</p>
   </div>
 
   <!-- Claim 1 -->
   <div class="claim-block">
-    <div class="claim-label">Claim 1 of 3</div>
-    <div class="claim-statement">&ldquo;Falsification is the essence of scientific research, and Baby-AIGS implements it.&rdquo;</div>
-    <div class="verdict fail">Self-contradiction</div>
-    <h3>The implementation validates, not falsifies</h3>
-    <p>Their abstract states the FalsificationAgent &ldquo;identifies and then <em>verifies</em> possible scientific discoveries.&rdquo; Their methodology confirms it: the agent &ldquo;systematically <em>validates</em> hypotheses through structured experiments&rdquo; and &ldquo;extracts insights through empirical verification.&rdquo;</p>
-    <p>That is confirmation-seeking &mdash; exactly what Popper argued against. Real falsification means designing the test most likely to <em>break</em> the hypothesis, not running experiments to confirm it. The paper invokes Popper by name, then builds the opposite mechanism.</p>
-    <p>The paper&rsquo;s thesis and its implementation directly contradict each other. This is not a minor slippage in terminology &mdash; the entire system design follows from a mislabeling of the core concept.</p>
+    <div class="claim-label">Load-bearing claim 1</div>
+    <div class="claim-statement">&ldquo;We also observe consistent performance improvements during the iterative refinement process in Baby-AIGS.&rdquo;</div>
+    <div class="verdict fail">Falsified</div>
+    <h3>The paper&rsquo;s own Table 7 shows the opposite</h3>
+    <p>At the honest single-sample setting, the refinement loop degrades below baseline at every turn. Improvement appears only when you run 32 parallel samples and keep the best. That is inference-time search, not a research loop that gets better as it iterates.</p>
+    <div class="data-line">MT-Bench (15-shot ICL), Table 7   baseline = 4.18
+Multi-Sampling@1    <b>3.68  4.01  4.05  3.88  3.90</b>   (every turn below 4.18)
+Multi-Sampling@32   <span class="ok">4.02  4.05  4.50  4.51  4.42</span>   (only 32-way beats baseline)</div>
+    <p>The paper half-concedes this in its Q3 discussion (&ldquo;pick random high-performing samples&rdquo;) and cites the repeated-sampling scaling literature by name. So the mechanism is acknowledged, but the framing of a self-improving loop is not what the data shows.</p>
   </div>
 
   <!-- Claim 2 -->
   <div class="claim-block">
-    <div class="claim-label">Claim 2 of 3</div>
-    <div class="claim-statement">&ldquo;Baby-AIGS produces meaningful scientific discoveries.&rdquo;</div>
-    <div class="verdict fail">Untestable as stated</div>
-    <h3>The test domains make &ldquo;science&rdquo; mean &ldquo;benchmark score&rdquo;</h3>
-    <p>The three experimental tasks: data engineering, self-instruct alignment, language modeling. All AI benchmark domains &mdash; closed, metric-driven, with success defined by benchmark scores.</p>
-    <p>Improving a benchmark score is ML engineering, not scientific discovery. Open scientific domains (biology, chemistry, physics) have no pre-defined success metric and no automated oracle to evaluate results. The paper tests only on the domains most compatible with its method and calls the result &ldquo;generating science.&rdquo;</p>
-    <p>Additionally, output quality is evaluated by a ReviewAgent &mdash; another AI within the same system. That is not peer review. No independent human expert verified the &ldquo;discoveries.&rdquo;</p>
+    <div class="claim-label">Load-bearing claim 2</div>
+    <div class="claim-statement">&ldquo;Generating Science&rdquo; &mdash; the title-level claim that Baby-AIGS produces scientific discoveries.</div>
+    <div class="verdict fail">Falsified as a general claim</div>
+    <h3>&ldquo;Science&rdquo; is defined as &ldquo;benchmark score&rdquo; by stipulation</h3>
+    <p>The paper states its premise outright: &ldquo;the groundtruth of scientific laws root and get reflected in experimental outcomes,&rdquo; and reranks on benchmark scores as &ldquo;process supervision.&rdquo; All three tasks (data engineering, self-instruct alignment, language modeling) are closed ML benchmarks with an automatic metric.</p>
+    <p>Under that premise the system is internally consistent, but the &ldquo;science&rdquo; claim is only as strong as the premise, and the premise is unproven. The authors themselves restrict scope to machine learning and flag biology, chemistry, and physics as future work whose experiment environments &ldquo;could be hardly automated.&rdquo; So the general reading (open-domain scientific discovery) does not hold, on the authors&rsquo; own admission.</p>
   </div>
 
   <!-- Claim 3 -->
   <div class="claim-block">
-    <div class="claim-label">Claim 3 of 3</div>
-    <div class="claim-statement">&ldquo;Baby-AIGS outperforms initial baselines.&rdquo;</div>
-    <div class="verdict weak">Weak baseline</div>
-    <h3>Executability is not discovery; the relevant baseline is humans</h3>
-    <p>&ldquo;Initial baselines&rdquo; appear to be naive or earlier AI approaches. The relevant comparison is human researchers. The authors themselves acknowledge Baby-AIGS &ldquo;falls short of experienced human researchers.&rdquo; The central performance claim is falsified by the paper&rsquo;s own results section.</p>
-    <p>The headline metric &mdash; &ldquo;near-perfect experiment executability&rdquo; &mdash; measures whether code runs, not whether it produces valid science. A system that executes trivial experiments flawlessly does not generate knowledge.</p>
+    <div class="claim-label">Load-bearing claim 3</div>
+    <div class="claim-statement">&ldquo;Baby-AIGS could produce meaningful / valid scientific discoveries.&rdquo;</div>
+    <div class="verdict weak">Existence only, framing overstated</div>
+    <h3>The support is the maximum score; the mean tells a different story</h3>
+    <p>The paper backs this claim by noting &ldquo;the maximum value of each metric is tied to the top-conference baseline.&rdquo; The means, from its own human evaluation (Table 2), sit well below humans and the gap is statistically significant.</p>
+    <div class="data-line">Human eval, data engineering, Table 2   scale 0&ndash;2
+                 Baby-AIGS   Top Conf   p-value
+Importance          1.80       2.00      0.02
+Consistency         1.00       2.00      0.00
+Correctness        <b>0.95</b>       2.00      0.00
+Overall             1.25       2.00      &lt;0.05</div>
+    <p>&ldquo;Could produce&rdquo; survives as a weak existence claim (at least one sample reached human level). The stronger reading, that the system reliably produces meaningful discoveries, is contradicted by a mean correctness under 1 out of 2.</p>
+  </div>
+
+  <!-- Claim 4 -->
+  <div class="claim-block">
+    <div class="claim-label">Load-bearing claim 4</div>
+    <div class="claim-statement">&ldquo;FalsificationAgent, which identify and then verify possible scientific discoveries &hellip; we empower the system with explicit falsification.&rdquo;</div>
+    <div class="verdict weak">Not falsified, but imprecise</div>
+    <h3>Real testing, loose vocabulary</h3>
+    <p>The abstract&rsquo;s &ldquo;identify and then verify&rdquo; and the paper&rsquo;s definition of falsification as &ldquo;validate or refute&rdquo; are loose and non-Popperian (Popper&rsquo;s falsification is the attempt to refute; corroboration is not verification). But the implemented mechanism does include an explicit reject branch: &ldquo;it is regarded as a verified and valuable Scientific Discovery. And it is falsified otherwise.&rdquo; The worked example actually rejects its own initial hypothesis and revises it.</p>
+    <p>So the fault is terminological, not a system that only confirms. The mechanism performs genuine ablation-style hypothesis testing; only the label slips.</p>
+  </div>
+
+  <!-- Claim 5 -->
+  <div class="claim-block">
+    <div class="claim-label">Load-bearing claim 5</div>
+    <div class="claim-statement">&ldquo;Baby-AIGS has remarkable executability &hellip; achieving nearly 100% success rates&rdquo; (Table 6: Almost 100% vs AI Scientist 44.8% / 29.2%).</div>
+    <div class="verdict weak">True but hollow as evidence</div>
+    <h3>Executability is decoupled from correctness, in the paper&rsquo;s own words</h3>
+    <p>The paper states the DSL &ldquo;significantly improved success rates in generating scientific discoveries, <em>regardless of correctness</em>.&rdquo; So &ldquo;Almost 100%&rdquo; measures that the pipeline ran and emitted a discovery, not that the discovery is right. The headline number says nothing about scientific validity, and &ldquo;Almost 100%&rdquo; is itself vague against the precise figures it is compared to.</p>
+  </div>
+
+
+  <!-- Full verdict table -->
+  <div class="section-lbl">Full claim inventory &mdash; reconciled verdicts</div>
+  <div class="vtable-wrap">
+    <table class="vtable">
+      <thead>
+        <tr><th>Claim</th><th>Verdict</th><th>Basis</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="claim">Falsification is the essence / foundation of science</td><td><span class="tag neutral">Unfalsifiable as stated</span></td><td class="basis">Philosophical thesis; "essence" not operational.</td></tr>
+        <tr><td class="claim">Falsification defined as "validate or refute"</td><td><span class="tag pass">Not falsified</span></td><td class="basis">Legit as their definition, but non-Popperian.</td></tr>
+        <tr><td class="claim">Ablation = falsification, with a reject branch</td><td><span class="tag pass">Not falsified</span></td><td class="basis">Mechanism genuinely tests and can reject.</td></tr>
+        <tr><td class="claim">Benchmark outcomes = groundtruth of scientific laws</td><td><span class="tag neutral">Unfalsifiable / contested</span></td><td class="basis">Load-bearing premise, not a result. Weakest link.</td></tr>
+        <tr><td class="claim">FalsificationAgent gives "explicit falsification"</td><td><span class="tag weak">Not falsified / imprecise</span></td><td class="basis">Real mechanism; "verify" wording loose.</td></tr>
+        <tr><td class="claim">Explicit falsification absent in AI Scientist</td><td><span class="tag neutral">Unverifiable</span></td><td class="basis">Claim about another system; plausible, unchecked.</td></tr>
+        <tr><td class="claim">"First agent to autonomously complete falsification"</td><td><span class="tag neutral">Unfalsifiable as stated</span></td><td class="basis">Hedged, unbounded first-in-class.</td></tr>
+        <tr><td class="claim">"Meaningful discoveries, not on par with humans"</td><td><span class="tag pass">Not falsified</span></td><td class="basis">Self-hedged; "meaningful" generous vs Correctness 0.95.</td></tr>
+        <tr><td class="claim">"Could produce valid discoveries" (max tied to top conf)</td><td><span class="tag weak">Existence only</span></td><td class="basis">True via max; general reading refuted by means.</td></tr>
+        <tr><td class="claim">Table 2: significantly worse than humans</td><td><span class="tag pass">Not falsified</span></td><td class="basis">Their honest data; self-refutes the strong reading.</td></tr>
+        <tr><td class="claim">"Demonstrates creativity, outperforms baseline"</td><td><span class="tag pass">Not falsified (bounded)</span></td><td class="basis">Beats trivial baseline + AI Scientist; not universal.</td></tr>
+        <tr><td class="claim">"Outperforms AI Scientist by significant margin"</td><td><span class="tag pass">Not falsified</span></td><td class="basis">Table 3 supports for data engineering.</td></tr>
+        <tr><td class="claim">SFT alignment inferior to Deita</td><td><span class="tag pass">Not falsified</span></td><td class="basis">Self-admission.</td></tr>
+        <tr><td class="claim">"Nearly 100% executability" vs 44.8% / 29.2%</td><td><span class="tag weak">Not falsified / imprecise</span></td><td class="basis">Reported; vague; executability &ne; correctness.</td></tr>
+        <tr><td class="claim">"Consistent improvement during iterative refinement"</td><td><span class="tag fail">Falsified</span></td><td class="basis">Own Table 7 MS@1 decreases; gain is best-of-32.</td></tr>
+        <tr><td class="claim">Language modeling worse on shakespeare_char</td><td><span class="tag pass">Not falsified</span></td><td class="basis">Data; contradicts a universal "outperforms".</td></tr>
+        <tr><td class="claim">DSL improves success rate "regardless of correctness"</td><td><span class="tag pass">Not falsified</span></td><td class="basis">Self-limiting admission; guts the executability headline.</td></tr>
+        <tr><td class="claim">"Generating Science" (title-level)</td><td><span class="tag fail">Falsified as general</span></td><td class="basis">ML-benchmark gains under a stipulated premise; not open science.</td></tr>
+        <tr><td class="claim">Limitations L1&ndash;L5</td><td><span class="tag pass">Not falsified</span></td><td class="basis">Honest admissions.</td></tr>
+      </tbody>
+    </table>
   </div>
 
   <!-- Summary -->
   <div class="summary">
     <div class="lbl">Summary</div>
-    <p>The paper calls its system a falsifier but builds a validator. It tests on closed AI benchmarks where &ldquo;science&rdquo; means &ldquo;benchmark score.&rdquo; It celebrates beating baselines it designed itself. And it explicitly admits the system doesn&rsquo;t match actual researchers.</p>
-    <p>The paper is a live example of the confusion it claims to resolve: the word <em>falsification</em> placed in front of the wrong noun.</p>
+    <p>Baby-AIGS is an honest, well-instrumented prototype that openly reports underperforming human researchers. It does not fabricate results, and its FalsificationAgent genuinely runs ablation-style hypothesis tests with a reject branch. Nothing here is fraud.</p>
+    <p>Two claims do not survive. &ldquo;Consistent improvement during iterative refinement&rdquo; is falsified by the paper&rsquo;s own Table 7, where the gain is a best-of-32 sampling effect. &ldquo;Generating science&rdquo; holds only under the stipulated premise that a benchmark score is scientific groundtruth, on three closed ML tasks the authors concede are not open science.</p>
+    <p>The contribution is real: a working full-process pipeline with explicit ablation. The framing, &ldquo;falsification&rdquo; and &ldquo;science,&rdquo; outruns what the tables show.</p>
   </div>
 
   <div class="audit-footer">
